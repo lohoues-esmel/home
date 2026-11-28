@@ -1,13 +1,1743 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>GitHub Test</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QCM Studio — Quiz Multimédia Dynamique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #090d16;
+      --bg-surface: rgba(17, 24, 39, 0.78);
+      --bg-elevated: rgba(30, 41, 59, 0.72);
+      --bg-hover: rgba(51, 65, 85, 0.65);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-primary: #818cf8;
+      --accent-secondary: #c084fc;
+      --accent-gold: #fbbf24;
+      --accent-glow: rgba(129, 140, 248, 0.28);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(52, 211, 153, 0.45);
+      --error: #fb7185;
+      --error-bg: rgba(244, 63, 94, 0.14);
+      --error-border: rgba(251, 113, 133, 0.45);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 24px 60px -15px rgba(0, 0, 0, 0.65);
+      --transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 88% 15%, rgba(192, 132, 252, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(251, 191, 36, 0.08) 0%, transparent 50%),
+        var(--bg-base);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.45;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: rgba(99, 102, 241, 0.25);
+      top: -120px;
+      left: -100px;
+    }
+
+    .orb-2 {
+      width: 360px;
+      height: 360px;
+      background: rgba(168, 85, 247, 0.22);
+      bottom: -100px;
+      right: -80px;
+      animation-delay: -6s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 25px) scale(1.08); }
+    }
+
+    .app-container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+
+    .brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: var(--transition);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 10px 28px -6px rgba(99, 102, 241, 0.55);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      box-shadow: 0 14px 32px -6px rgba(139, 92, 246, 0.65);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.12);
+      border: 1px solid rgba(129, 140, 248, 0.28);
+      color: #c7d2fe;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 14px;
+      background: linear-gradient(to right, #ffffff, #e2e8f0, #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .pill:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .pill.active {
+      background: rgba(129, 140, 248, 0.18);
+      border-color: var(--accent-primary);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(129, 140, 248, 0.2);
+    }
+
+    /* Quiz Grid */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 20px;
+    }
+
+    .quiz-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quiz-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-gold));
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .quiz-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    .quiz-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-text { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.28); }
+    .badge-image { background: rgba(192, 132, 252, 0.15); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.3); }
+    .badge-audio { background: rgba(251, 191, 36, 0.14); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.28); }
+    .badge-mixed { background: rgba(52, 211, 153, 0.14); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.28); }
+
+    .meta-count {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .quiz-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .quiz-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .difficulty {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* Active Quiz Stage */
+    .quiz-stage {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: clamp(20px, 4vw, 38px);
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow-card);
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stage-stats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+    }
+
+    .stat-pill {
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .stat-pill strong {
+      color: var(--text-primary);
+    }
+
+    .streak-active {
+      color: var(--accent-gold) !important;
+      border-color: rgba(251, 191, 36, 0.35) !important;
+      background: rgba(251, 191, 36, 0.08) !important;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(148, 163, 184, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .question-prompt {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+      line-height: 1.3;
+      margin-bottom: 22px;
+    }
+
+    /* Media Blocks */
+    .media-box {
+      margin-bottom: 24px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #060911;
+    }
+
+    .media-image-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: radial-gradient(circle at center, rgba(30, 41, 59, 0.65), rgba(6, 9, 17, 0.98));
+    }
+
+    .media-image-wrap svg,
+    .media-image-wrap img {
+      max-width: 100%;
+      max-height: 290px;
+      border-radius: var(--radius-md);
+      object-fit: contain;
+    }
+
+    .media-caption {
+      width: 100%;
+      padding: 10px 16px;
+      background: rgba(15, 23, 42, 0.9);
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Audio Player */
+    .audio-player {
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .audio-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .play-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px var(--accent-glow);
+      transition: var(--transition);
+    }
+
+    .play-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .audio-info {
+      flex: 1;
+    }
+
+    .audio-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .audio-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .visualizer {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 42px;
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 13, 22, 0.7);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .eq-bar {
+      flex: 1;
+      height: 22%;
+      border-radius: 3px;
+      background: linear-gradient(to top, var(--accent-primary), var(--accent-gold));
+      transition: height 0.12s ease;
+    }
+
+    /* Options */
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-primary);
+      background: rgba(129, 140, 248, 0.1);
+      transform: translateX(4px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent-primary);
+      background: rgba(129, 140, 248, 0.18);
+    }
+
+    .option-btn.selected .option-key {
+      background: var(--accent-primary);
+      color: #fff;
+      border-color: var(--accent-primary);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+      color: #ecfdf5;
+    }
+
+    .option-btn.correct .option-key {
+      background: var(--success);
+      color: #06281e;
+      border-color: var(--success);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+      color: #fff1f2;
+    }
+
+    .option-btn.wrong .option-key {
+      background: var(--error);
+      color: #fff;
+      border-color: var(--error);
+    }
+
+    /* Explanation */
+    .explanation-box {
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.85);
+      border-left: 4px solid var(--accent-primary);
+      margin-bottom: 24px;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .explanation-box strong {
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stage-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Results */
+    .result-hero {
+      text-align: center;
+      padding: 16px 0 28px;
+    }
+
+    .score-ring-wrap {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      margin: 0 auto 22px;
+      display: grid;
+      place-items: center;
+    }
+
+    .score-ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 156px;
+      height: 156px;
+    }
+
+    .score-ring-bg {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.15);
+      stroke-width: 11;
+    }
+
+    .score-ring-val {
+      fill: none;
+      stroke: url(#scoreGrad);
+      stroke-width: 11;
+      stroke-linecap: round;
+      stroke-dasharray: 408;
+      stroke-dashoffset: 408;
+      transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .score-center {
+      position: absolute;
+      text-align: center;
+    }
+
+    .score-pct {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .score-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 24px 0 30px;
+    }
+
+    .review-item {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .review-item.ok { border-left: 4px solid var(--success); }
+    .review-item.ko { border-left: 4px solid var(--error); }
+
+    .review-q { font-weight: 600; margin-bottom: 4px; }
+    .review-ans { font-size: 0.85rem; color: var(--text-secondary); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 14, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .modal-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p.desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    textarea.json-editor {
+      width: 100%;
+      min-height: 260px;
+      background: #060911;
+      color: #e2e8f0;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      resize: vertical;
+      margin-bottom: 14px;
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      min-height: 20px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      .option-btn { padding: 14px; font-size: 0.92rem; }
+      .stage-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
 </head>
 <body>
-  <div class="content">
-    <h1>Bienvenue !</h1>
-    <p>First Test</p>
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
   </div>
+
+  <div class="app-container">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-mark">Q★</div>
+        <div>
+          <div class="brand-title">QCM Studio</div>
+          <div class="brand-tag">Multimédia & Dynamique</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" onclick="goHome()">Catalogue</button>
+        <button class="btn" onclick="openJsonModal()">+ Créer / Importer JSON</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: CATALOGUE -->
+    <section id="view-catalog">
+      <div class="hero">
+        <div class="hero-eyebrow">✦ Texte • Image HD • Audio Synthétisé • Choix Multiples</div>
+        <h1>Des questionnaires dynamiques sur toutes les formes</h1>
+        <p>Explorez des quiz interactifs mêlant analyse textuelle, observation visuelle vectorielle et écoute sonore générée en temps réel.</p>
+      </div>
+
+      <div class="filter-bar" id="filter-bar">
+        <button class="pill active" data-filter="all" onclick="setFilter('all', this)">Tous les quiz</button>
+        <button class="pill" data-filter="mixed" onclick="setFilter('mixed', this)">Mixte Multimédia</button>
+        <button class="pill" data-filter="text" onclick="setFilter('text', this)">Texte & Logique</button>
+        <button class="pill" data-filter="image" onclick="setFilter('image', this)">Visuel & Art</button>
+        <button class="pill" data-filter="audio" onclick="setFilter('audio', this)">Audio & Musique</button>
+      </div>
+
+      <div class="quiz-grid" id="quiz-grid"></div>
+    </section>
+
+    <!-- VIEW 2: ACTIVE QUIZ -->
+    <section id="view-quiz" class="hidden">
+      <div class="quiz-stage">
+        <div class="stage-header">
+          <div>
+            <span class="badge badge-mixed" id="active-quiz-title">Quiz</span>
+          </div>
+          <div class="stage-stats">
+            <div class="stat-pill">Question <strong id="q-counter">1/5</strong></div>
+            <div class="stat-pill" id="streak-pill">Série <strong id="q-streak">0</strong>🔥</div>
+            <div class="stat-pill">Temps <strong id="q-timer">00:00</strong></div>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div id="question-container"></div>
+
+        <div class="stage-footer">
+          <button class="btn btn-ghost" onclick="goHome()">← Quitter</button>
+          <div style="display:flex; gap:10px;">
+            <button class="btn" id="btn-validate-multi" onclick="submitMultipleChoice()">Valider la sélection</button>
+            <button class="btn btn-primary hidden" id="btn-next" onclick="nextQuestion()">Question suivante →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS -->
+    <section id="view-results" class="hidden">
+      <div class="quiz-stage">
+        <div class="result-hero">
+          <div class="score-ring-wrap">
+            <svg viewBox="0 0 156 156">
+              <defs>
+                <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#818cf8" />
+                  <stop offset="50%" stop-color="#c084fc" />
+                  <stop offset="100%" stop-color="#34d399" />
+                </linearGradient>
+              </defs>
+              <circle class="score-ring-bg" cx="78" cy="78" r="65" />
+              <circle class="score-ring-val" id="score-ring-circle" cx="78" cy="78" r="65" />
+            </svg>
+            <div class="score-center">
+              <div class="score-pct" id="res-pct">0%</div>
+              <div class="score-sub" id="res-fraction">0 / 0</div>
+            </div>
+          </div>
+
+          <h2 id="res-headline" style="font-family:'Playfair Display',serif; font-size:2rem; margin-bottom:8px;">Session terminée</h2>
+          <p id="res-message" style="color:var(--text-secondary); max-width:520px; margin:0 auto;"></p>
+        </div>
+
+        <div class="review-list" id="review-list"></div>
+
+        <div class="stage-footer">
+          <button class="btn" onclick="goHome()">Retour au catalogue</button>
+          <button class="btn btn-primary" onclick="restartCurrentQuiz()">Recommencer ce quiz</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: DYNAMIC JSON STUDIO -->
+  <div class="modal-backdrop" id="json-modal">
+    <div class="modal-card">
+      <h2>Studio Dynamique JSON</h2>
+      <p class="desc">Ajoutez ou remplacez dynamiquement un questionnaire. Types supportés : <code>"text"</code>, <code>"image"</code> (avec <code>"svgKey"</code> ou <code>"imageUrl"</code>), <code>"audio"</code> (avec <code>"audioPreset"</code>). Mode : <code>"single"</code> ou <code>"multiple"</code>.</p>
+      <textarea class="json-editor" id="json-input"></textarea>
+      <div class="error-msg" id="json-error"></div>
+      <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-ghost" onclick="loadSampleTemplate()">Charger un modèle</button>
+        <div style="display:flex; gap:10px;">
+          <button class="btn" onclick="closeJsonModal()">Annuler</button>
+          <button class="btn btn-primary" onclick="importJsonQuiz()">Ajouter au catalogue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. BIBLIOTHÈQUE D'ILLUSTRATIONS VECTORIELLES HD (SVG)
+    // =========================================================================
+    const SVG_ARTWORKS = {
+      pantheon: `
+        <svg viewBox="0 0 480 240" width="480" height="240" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e1b4b"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </linearGradient>
+          </defs>
+          <rect width="480" height="240" fill="url(#sky1)"/>
+          <circle cx="380" cy="58" r="24" fill="#fbbf24" opacity="0.85"/>
+          <path d="M120 120 Q240 36 360 120 Z" fill="#cbd5e1" stroke="#f8fafc" stroke-width="2"/>
+          <rect x="195" y="54" width="90" height="16" rx="3" fill="#e2e8f0"/>
+          <polygon points="100,136 240,94 380,136" fill="#e2e8f0"/>
+          <rect x="110" y="136" width="260" height="10" fill="#94a3b8"/>
+          ${[128, 165, 202, 240, 278, 315, 352].map(x => `<rect x="${x}" y="146" width="12" height="64" rx="2" fill="#f1f5f9"/>`).join('')}
+          <rect x="96" y="210" width="288" height="14" fill="#64748b"/>
+          <rect x="0" y="224" width="480" height="16" fill="#1e293b"/>
+        </svg>
+      `,
+      goldenRatio: `
+        <svg viewBox="0 0 480 240" width="480" height="240" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="240" fill="#0b1120"/>
+          <g transform="translate(115, 15)">
+            <rect x="0" y="0" width="250" height="210" fill="none" stroke="#818cf8" stroke-width="2"/>
+            <rect x="0" y="0" width="154.5" height="154.5" fill="rgba(129,140,248,0.12)" stroke="#a5b4fc" stroke-width="1.5"/>
+            <rect x="154.5" y="0" width="95.5" height="95.5" fill="rgba(192,132,252,0.12)" stroke="#d8b4fe" stroke-width="1.5"/>
+            <rect x="191" y="95.5" width="59" height="59" fill="rgba(251,191,36,0.12)" stroke="#fcd34d" stroke-width="1.5"/>
+            <path d="M 154.5 154.5 A 154.5 154.5 0 0 1 0 0
+                     M 154.5 154.5 A 95.5 95.5 0 0 1 250 59
+                     M 191 154.5 A 59 59 0 0 1 250 95.5"
+                  fill="none" stroke="#fbbf24" stroke-width="3"/>
+          </g>
+        </svg>
+      `,
+      bauhaus: `
+        <svg viewBox="0 0 480 240" width="480" height="240" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="240" fill="#111827"/>
+          <rect x="90" y="35" width="130" height="170" fill="#ef4444" opacity="0.9"/>
+          <circle cx="255" cy="115" r="68" fill="#eab308" opacity="0.92"/>
+          <polygon points="220,205 340,65 395,205" fill="#3b82f6" opacity="0.88"/>
+          <line x1="70" y1="120" x2="410" y2="120" stroke="#f8fafc" stroke-width="2" stroke-dasharray="6 4"/>
+        </svg>
+      `
+    };
+
+    // =========================================================================
+    // 2. SYNTHÉTISEUR AUDIO NATIF (WEB AUDIO API)
+    // =========================================================================
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.stopTimer = null;
+        this.eqTimer = null;
+        this.onStateChange = null;
+      }
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      stop() {
+        clearTimeout(this.stopTimer);
+        clearInterval(this.eqTimer);
+        this.isPlaying = false;
+        this.setEqBars([15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15]);
+        if (this.onStateChange) this.onStateChange(false);
+      }
+
+      setEqBars(levels) {
+        const bars = document.querySelectorAll('.eq-bar');
+        bars.forEach((bar, i) => {
+          const h = levels[i % levels.length];
+          bar.style.height = `${h}%`;
+        });
+      }
+
+      startVisualizer() {
+        clearInterval(this.eqTimer);
+        this.eqTimer = setInterval(() => {
+          if (!this.isPlaying) return;
+          const arr = Array.from({ length: 12 }, () => Math.floor(20 + Math.random() * 78));
+          this.setEqBars(arr);
+        }, 110);
+      }
+
+      playTone(freq, startTime, duration, type = 'sine', gainVal = 0.16) {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startTime);
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.exponentialRampToValueAtTime(gainVal, startTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.02);
+      }
+
+      playPreset(preset) {
+        if (this.isPlaying) {
+          this.stop();
+          return;
+        }
+        this.ensureContext();
+        this.isPlaying = true;
+        if (this.onStateChange) this.onStateChange(true);
+        this.startVisualizer();
+
+        const now = this.ctx.currentTime + 0.05;
+        let totalDuration = 2.5;
+
+        if (preset === 'beethoven5') {
+          // Sol-Sol-Sol-Mib (5e Symphonie)
+          const notes = [
+            { f: 392.00, t: 0.0, d: 0.22 },
+            { f: 392.00, t: 0.26, d: 0.22 },
+            { f: 392.00, t: 0.52, d: 0.22 },
+            { f: 311.13, t: 0.78, d: 0.85 },
+            { f: 349.23, t: 1.75, d: 0.22 },
+            { f: 349.23, t: 2.01, d: 0.22 },
+            { f: 349.23, t: 2.27, d: 0.22 },
+            { f: 293.66, t: 2.53, d: 0.85 }
+          ];
+          notes.forEach(n => this.playTone(n.f, now + n.t, n.d, 'triangle', 0.22));
+          totalDuration = 3.5;
+        } else if (preset === 'morse_sos') {
+          // ... --- ...
+          const dot = 0.11, dash = 0.32, gap = 0.12;
+          let cursor = 0;
+          const sequence = [dot, dot, dot, gap * 2, dash, dash, dash, gap * 2, dot, dot, dot];
+          sequence.forEach((len, idx) => {
+            if (idx === 3 || idx === 7) {
+              cursor += len;
+            } else {
+              this.playTone(740, now + cursor, len, 'sine', 0.18);
+              cursor += len + gap;
+            }
+          });
+          totalDuration = cursor + 0.3;
+        } else if (preset === 'minor_chord') {
+          // Accord mineur arpégé puis plaqué (La mineur : A3, C4, E4)
+          [220, 261.63, 329.63].forEach((f, idx) => {
+            this.playTone(f, now + idx * 0.25, 1.4, 'sawtooth', 0.09);
+          });
+          [220, 261.63, 329.63].forEach(f => {
+            this.playTone(f, now + 1.05, 1.3, 'triangle', 0.14);
+          });
+          totalDuration = 2.5;
+        } else if (preset === 'fifth_interval') {
+          // Quinte juste (Do4 + Sol4)
+          this.playTone(261.63, now, 1.8, 'sine', 0.18);
+          this.playTone(392.00, now + 0.35, 1.45, 'sine', 0.18);
+          totalDuration = 2.0;
+        }
+
+        this.stopTimer = setTimeout(() => this.stop(), totalDuration * 1000);
+      }
+    }
+
+    const soundEngine = new SoundEngine();
+
+    // =========================================================================
+    // 3. DONNÉES DYNAMIQUES DES QUESTIONNAIRES
+    // =========================================================================
+    const INITIAL_QUIZZES = [
+      {
+        id: 'multimedia-grand-tour',
+        title: 'Grand Tour Multimédia',
+        category: 'mixed',
+        badgeLabel: 'Mixte • Texte, Image & Audio',
+        badgeClass: 'badge-mixed',
+        difficulty: 'Intermédiaire',
+        diffColor: '#34d399',
+        description: 'Un parcours complet combinant logique textuelle, choix multiples, géométrie visuelle et écoute sonore.',
+        questions: [
+          {
+            type: 'text',
+            mode: 'single',
+            tag: 'Texte • Choix unique',
+            prompt: 'En informatique, quelle structure de données fonctionne selon le principe LIFO (Last In, First Out) ?',
+            options: ['La file (Queue)', 'La pile (Stack)', 'L’arbre binaire', 'La table de hachage'],
+            answer: [1],
+            explanation: 'Une pile (Stack) retire toujours le dernier élément inséré (LIFO), comme une pile d’assiettes.'
+          },
+          {
+            type: 'image',
+            mode: 'single',
+            tag: 'Visuel HD • Architecture',
+            prompt: 'Observez cette illustration architecturale : quel monument romain célèbre associe coupole à caissons et oculus central ?',
+            svgKey: 'pantheon',
+            caption: 'Illustration vectorielle — Coupole, fronton et colonnade classique',
+            options: ['Le Colisée', 'Le Panthéon de Rome', 'La Maison Carrée', 'Les Thermes de Caracalla'],
+            answer: [1],
+            explanation: 'Le Panthéon de Rome est célèbre pour sa coupole en béton non armé percée d’un oculus à son sommet.'
+          },
+          {
+            type: 'audio',
+            mode: 'single',
+            tag: 'Audio • Culture musicale',
+            prompt: 'Écoutez cet extrait synthétisé : à quelle œuvre magistrale appartient ce motif rythmique iconique ?',
+            audioPreset: 'beethoven5',
+            audioTitle: 'Motif rythmique — 4 notes',
+            audioSub: 'Synthèse Web Audio • 260–392 Hz',
+            options: ['La 9e Symphonie de Beethoven', 'La 5e Symphonie de Beethoven', 'Les Quatre Saisons de Vivaldi', 'Le Boléro de Ravel'],
+            answer: [1],
+            explanation: 'Le célèbre motif « court-court-court-long » ouvre la Symphonie n° 5 en ut mineur de Ludwig van Beethoven.'
+          },
+          {
+            type: 'text',
+            mode: 'multiple',
+            tag: 'Texte • Choix multiples',
+            prompt: 'Parmi ces langages ou technologies, lesquels s’exécutent nativement dans un navigateur web moderne ?',
+            options: ['JavaScript', 'HTML / CSS', 'C++ brut sans compilation', 'WebAssembly'],
+            answer: [0, 1, 3],
+            explanation: 'JavaScript, HTML/CSS et WebAssembly sont nativement pris en charge par les moteurs de navigateur.'
+          },
+          {
+            type: 'audio',
+            mode: 'single',
+            tag: 'Audio • Signal & Télécoms',
+            prompt: 'Décodez cette transmission sonore : quel signal universel est émis ici en code Morse ?',
+            audioPreset: 'morse_sos',
+            audioTitle: 'Transmission impulsionnelle — 740 Hz',
+            audioSub: 'Séquence courte / longue / courte',
+            options: ['CQ (Appel général)', 'SOS (3 points, 3 traits, 3 points)', 'OK (Confirmé)', 'MAYDAY'],
+            answer: [1],
+            explanation: 'Trois impulsions courtes (S), trois longues (O) et trois courtes (S) correspondent au signal de détresse SOS.'
+          }
+        ]
+      },
+      {
+        id: 'art-visuel-formes',
+        title: 'Regard Visuel & Géométrie',
+        category: 'image',
+        badgeLabel: 'Visuel HD',
+        badgeClass: 'badge-image',
+        difficulty: 'Accessible',
+        diffColor: '#c084fc',
+        description: 'Testez votre sens de l’observation à travers des compositions géométriques et esthétiques.',
+        questions: [
+          {
+            type: 'image',
+            mode: 'single',
+            tag: 'Visuel HD • Mathématiques & Art',
+            prompt: 'Cette construction géométrique imbriquée illustre quelle proportion célèbre ?',
+            svgKey: 'goldenRatio',
+            caption: 'Spirale logarithmique inscrite dans des rectangles proportionnels',
+            options: ['Le théorème de Pythagore', 'Le nombre d’or (φ ≈ 1,618)', 'La suite de Fibonacci inversée', 'La perspective cavalière'],
+            answer: [1],
+            explanation: 'Le rapport entre chaque carré et le suivant tend vers le nombre d’or φ (environ 1,61803).'
+          },
+          {
+            type: 'image',
+            mode: 'multiple',
+            tag: 'Visuel HD • Choix multiples',
+            prompt: 'Dans cette composition inspirée du Bauhaus, quelles couleurs primaires traditionnelles sont présentes ?',
+            svgKey: 'bauhaus',
+            caption: 'Composition géométrique — Cercles, triangles et rectangles',
+            options: ['Rouge', 'Vert émeraude', 'Jaune', 'Bleu'],
+            answer: [0, 2, 3],
+            explanation: 'Le rouge, le jaune et le bleu forment la triade des couleurs primaires picturales mise à l’honneur par le Bauhaus.'
+          }
+        ]
+      },
+      {
+        id: 'oreille-musicale',
+        title: 'Oreille Musicale & Acoustique',
+        category: 'audio',
+        badgeLabel: 'Audio Interactif',
+        badgeClass: 'badge-audio',
+        difficulty: 'Intermédiaire',
+        diffColor: '#fbbf24',
+        description: 'Identifiez accords, intervalles et textures sonores générées par synthèse acoustique.',
+        questions: [
+          {
+            type: 'audio',
+            mode: 'single',
+            tag: 'Audio • Harmonie',
+            prompt: 'Quelle couleur harmonique caractérise l’accord entendu dans cet extrait ?',
+            audioPreset: 'minor_chord',
+            audioTitle: 'Arpège puis accord — La mineur',
+            audioSub: 'Fondamentale + tierce mineure + quinte juste',
+            options: ['Un accord mineur (nuance mélancolique)', 'Un accord majeur éclatant', 'Un simple unisson', 'Une gamme pentatonique'],
+            answer: [0],
+            explanation: 'La tierce mineure (1,5 ton au-dessus de la fondamentale) confère à l’accord sa teinte expressive et mélancolique.'
+          },
+          {
+            type: 'audio',
+            mode: 'single',
+            tag: 'Audio • Intervalles',
+            prompt: 'Quel intervalle musical relie la note grave à la note aiguë jouées ensemble ?',
+            audioPreset: 'fifth_interval',
+            audioTitle: 'Double fréquence — 261,6 Hz & 392,0 Hz',
+            audioSub: 'Ratio fréquentiel proche de 3:2',
+            options: ['Une seconde mineure', 'Une quinte juste', 'Une septième majeure', 'Un triton'],
+            answer: [1],
+            explanation: 'La quinte juste correspond à un rapport de fréquences d’environ 3:2, offrant une consonance très stable.'
+          }
+        ]
+      },
+      {
+        id: 'culture-logique-texte',
+        title: 'Esprit Critique & Savoirs',
+        category: 'text',
+        badgeLabel: 'Texte & Logique',
+        badgeClass: 'badge-text',
+        difficulty: 'Avancé',
+        diffColor: '#38bdf8',
+        description: 'Questions précises de raisonnement, sciences et culture générale à choix unique ou multiple.',
+        questions: [
+          {
+            type: 'text',
+            mode: 'single',
+            tag: 'Texte • Sciences',
+            prompt: 'Quelle planète de notre système solaire possède la rotation la plus lente sur elle-même (plus longue que sa révolution autour du Soleil) ?',
+            options: ['Mercure', 'Vénus', 'Mars', 'Neptune'],
+            answer: [1],
+            explanation: 'Vénus met environ 243 jours terrestres pour faire un tour sur elle-même, contre 225 jours pour orbiter autour du Soleil.'
+          },
+          {
+            type: 'text',
+            mode: 'multiple',
+            tag: 'Texte • Choix multiples',
+            prompt: 'Quels éléments font partie des grands principes de la programmation orientée objet ?',
+            options: ['L’encapsulation', 'L’héritage', 'Le polymorphisme', 'La défragmentation'],
+            answer: [0, 1, 2],
+            explanation: 'L’encapsulation, l’héritage et le polymorphisme sont des piliers fondamentaux de la POO.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. ÉTAT DE L'APPLICATION
+    // =========================================================================
+    let quizzes = JSON.parse(JSON.stringify(INITIAL_QUIZZES));
+    let currentFilter = 'all';
+    let activeQuiz = null;
+    let currentQIndex = 0;
+    let selectedOptions = [];
+    let answeredCurrent = false;
+    let userAnswersLog = [];
+    let streak = 0;
+    let elapsedSeconds = 0;
+    let timerInterval = null;
+
+    soundEngine.onStateChange = (playing) => {
+      const btn = document.getElementById('audio-play-btn');
+      const status = document.getElementById('audio-status-label');
+      if (btn) btn.textContent = playing ? '❚❚' : '▶';
+      if (status) status.textContent = playing ? 'Lecture en cours...' : 'Cliquez pour écouter';
+    };
+
+    // =========================================================================
+    // 5. RENDU DU CATALOGUE
+    // =========================================================================
+    function setFilter(filter, el) {
+      currentFilter = filter;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      if (el) el.classList.add('active');
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('quiz-grid');
+      const filtered = currentFilter === 'all'
+        ? quizzes
+        : quizzes.filter(q => q.category === currentFilter);
+
+      grid.innerHTML = filtered.map(quiz => `
+        <article class="quiz-card">
+          <div>
+            <div class="card-top">
+              <span class="badge ${quiz.badgeClass}">${escapeHtml(quiz.badgeLabel)}</span>
+              <span class="meta-count">${quiz.questions.length} Q.</span>
+            </div>
+            <h3 style="margin-top:14px;">${escapeHtml(quiz.title)}</h3>
+            <p>${escapeHtml(quiz.description)}</p>
+          </div>
+          <div class="card-footer">
+            <span class="difficulty">
+              <span class="dot" style="background:${quiz.diffColor || '#818cf8'}"></span>
+              ${escapeHtml(quiz.difficulty || 'Standard')}
+            </span>
+            <button class="btn btn-primary" onclick="startQuiz('${quiz.id}')">Démarrer</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. DÉROULEMENT DU QUIZ
+    // =========================================================================
+    function showView(viewId) {
+      ['view-catalog', 'view-quiz', 'view-results'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+    }
+
+    function goHome() {
+      soundEngine.stop();
+      clearInterval(timerInterval);
+      showView('view-catalog');
+      renderCatalog();
+    }
+
+    function startQuiz(quizId) {
+      const found = quizzes.find(q => q.id === quizId);
+      if (!found) return;
+
+      soundEngine.stop();
+      activeQuiz = found;
+      currentQIndex = 0;
+      streak = 0;
+      elapsedSeconds = 0;
+      userAnswersLog = [];
+
+      document.getElementById('active-quiz-title').textContent = activeQuiz.title;
+      document.getElementById('active-quiz-title').className = `badge ${activeQuiz.badgeClass}`;
+      document.getElementById('q-streak').textContent = '0';
+      document.getElementById('streak-pill').classList.remove('streak-active');
+
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        updateTimerDisplay();
+      }, 1000);
+
+      showView('view-quiz');
+      renderQuestion();
+    }
+
+    function restartCurrentQuiz() {
+      if (activeQuiz) startQuiz(activeQuiz.id);
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+      const secs = String(elapsedSeconds % 60).padStart(2, '0');
+      document.getElementById('q-timer').textContent = `${mins}:${secs}`;
+    }
+
+    function renderQuestion() {
+      soundEngine.stop();
+      answeredCurrent = false;
+      selectedOptions = [];
+
+      const q = activeQuiz.questions[currentQIndex];
+      const total = activeQuiz.questions.length;
+      const isMultiple = q.mode === 'multiple';
+
+      document.getElementById('q-counter').textContent = `${currentQIndex + 1}/${total}`;
+      document.getElementById('progress-fill').style.width = `${((currentQIndex) / total) * 100}%`;
+
+      document.getElementById('btn-validate-multi').classList.toggle('hidden', !isMultiple);
+      document.getElementById('btn-validate-multi').disabled = true;
+      document.getElementById('btn-next').classList.add('hidden');
+
+      let typeBadgeClass = 'badge-text';
+      if (q.type === 'image') typeBadgeClass = 'badge-image';
+      if (q.type === 'audio') typeBadgeClass = 'badge-audio';
+
+      let mediaHtml = '';
+      if (q.type === 'image') {
+        const artContent = q.svgKey && SVG_ARTWORKS[q.svgKey]
+          ? SVG_ARTWORKS[q.svgKey]
+          : `<img src="${escapeAttr(q.imageUrl || '')}" alt="Illustration question" />`;
+        mediaHtml = `
+          <div class="media-box">
+            <div class="media-image-wrap">
+              ${artContent}
+            </div>
+            <div class="media-caption">
+              <span>${escapeHtml(q.caption || 'Support visuel')}</span>
+              <span style="font-family:'JetBrains Mono',monospace;">HD</span>
+            </div>
+          </div>
+        `;
+      } else if (q.type === 'audio') {
+        const barsHtml = Array.from({ length: 12 }, () => `<div class="eq-bar"></div>`).join('');
+        mediaHtml = `
+          <div class="media-box">
+            <div class="audio-player">
+              <div class="audio-top">
+                <button class="play-btn" id="audio-play-btn" onclick="soundEngine.playPreset('${escapeAttr(q.audioPreset || 'beethoven5')}')" aria-label="Lire l'audio">▶</button>
+                <div class="audio-info">
+                  <div class="audio-title">${escapeHtml(q.audioTitle || 'Extrait sonore')}</div>
+                  <div class="audio-sub" id="audio-status-label">Cliquez pour écouter • ${escapeHtml(q.audioSub || 'Web Audio API')}</div>
+                </div>
+              </div>
+              <div class="visualizer" aria-hidden="true">${barsHtml}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+      const optionsHtml = q.options.map((opt, idx) => `
+        <button class="option-btn" id="opt-${idx}" onclick="handleOptionClick(${idx})">
+          <span class="option-key">${isMultiple ? '☐' : letters[idx] || idx + 1}</span>
+          <span>${escapeHtml(opt)}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('question-container').innerHTML = `
+        <div class="question-meta">
+          <span class="badge ${typeBadgeClass}">${escapeHtml(q.tag || q.type.toUpperCase())}</span>
+          ${isMultiple ? '<span class="badge badge-mixed">Plusieurs réponses possibles</span>' : ''}
+        </div>
+        <h2 class="question-prompt">${escapeHtml(q.prompt)}</h2>
+        ${mediaHtml}
+        <div class="options-list">${optionsHtml}</div>
+        <div id="explanation-slot"></div>
+      `;
+    }
+
+    function handleOptionClick(idx) {
+      if (answeredCurrent) return;
+      const q = activeQuiz.questions[currentQIndex];
+
+      if (q.mode === 'multiple') {
+        const pos = selectedOptions.indexOf(idx);
+        const btn = document.getElementById(`opt-${idx}`);
+        const keyEl = btn.querySelector('.option-key');
+
+        if (pos === -1) {
+          selectedOptions.push(idx);
+          btn.classList.add('selected');
+          keyEl.textContent = '☑';
+        } else {
+          selectedOptions.splice(pos, 1);
+          btn.classList.remove('selected');
+          keyEl.textContent = '☐';
+        }
+        document.getElementById('btn-validate-multi').disabled = selectedOptions.length === 0;
+      } else {
+        evaluateAnswer([idx]);
+      }
+    }
+
+    function submitMultipleChoice() {
+      if (answeredCurrent || selectedOptions.length === 0) return;
+      evaluateAnswer([...selectedOptions]);
+    }
+
+    function evaluateAnswer(chosenIndices) {
+      answeredCurrent = true;
+      soundEngine.stop();
+
+      const q = activeQuiz.questions[currentQIndex];
+      const correctSorted = [...q.answer].sort((a, b) => a - b);
+      const chosenSorted = [...chosenIndices].sort((a, b) => a - b);
+
+      const isCorrect =
+        correctSorted.length === chosenSorted.length &&
+        correctSorted.every((val, i) => val === chosenSorted[i]);
+
+      if (isCorrect) {
+        streak++;
+        document.getElementById('streak-pill').classList.add('streak-active');
+      } else {
+        streak = 0;
+        document.getElementById('streak-pill').classList.remove('streak-active');
+      }
+      document.getElementById('q-streak').textContent = String(streak);
+
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-${idx}`);
+        btn.disabled = true;
+        btn.classList.remove('selected');
+
+        const isRightOpt = correctSorted.includes(idx);
+        const wasChosen = chosenSorted.includes(idx);
+
+        if (isRightOpt) {
+          btn.classList.add('correct');
+        } else if (wasChosen && !isRightOpt) {
+          btn.classList.add('wrong');
+        }
+      });
+
+      userAnswersLog.push({
+        question: q.prompt,
+        chosenText: chosenSorted.map(i => q.options[i]).join(', ') || 'Aucune',
+        correctText: correctSorted.map(i => q.options[i]).join(', '),
+        isCorrect
+      });
+
+      if (q.explanation) {
+        document.getElementById('explanation-slot').innerHTML = `
+          <div class="explanation-box">
+            <strong>${isCorrect ? '✓ Excellente réponse' : 'ℹ Explication'}</strong>
+            ${escapeHtml(q.explanation)}
+          </div>
+        `;
+      }
+
+      document.getElementById('btn-validate-multi').classList.add('hidden');
+      const nextBtn = document.getElementById('btn-next');
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = currentQIndex === activeQuiz.questions.length - 1
+        ? 'Voir le bilan →'
+        : 'Question suivante →';
+    }
+
+    function nextQuestion() {
+      if (currentQIndex < activeQuiz.questions.length - 1) {
+        currentQIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    // =========================================================================
+    // 7. BILAN ET CORRECTION DÉTAILLÉE
+    // =========================================================================
+    function showResults() {
+      clearInterval(timerInterval);
+      soundEngine.stop();
+      document.getElementById('progress-fill').style.width = '100%';
+
+      const total = userAnswersLog.length;
+      const correctCount = userAnswersLog.filter(item => item.isCorrect).length;
+      const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      document.getElementById('res-pct').textContent = `${pct}%`;
+      document.getElementById('res-fraction').textContent = `${correctCount} / ${total}`;
+
+      const circumference = 408;
+      const offset = circumference - (pct / 100) * circumference;
+      requestAnimationFrame(() => {
+        document.getElementById('score-ring-circle').style.strokeDashoffset = offset;
+      });
+
+      let headline = 'Bien joué !';
+      let message = `Vous avez complété le quiz en ${document.getElementById('q-timer').textContent}.`;
+      if (pct === 100) {
+        headline = 'Sans faute remarquable !';
+        message = 'Maîtrise parfaite sur l’ensemble des formats proposés.';
+      } else if (pct >= 70) {
+        headline = 'Très belle performance';
+        message = 'Solide compréhension des notions et indices multimédias.';
+      } else if (pct < 40) {
+        headline = 'Bon entraînement';
+        message = 'Parcourez le corrigé ci-dessous pour ancrer les notions clés.';
+      }
+
+      document.getElementById('res-headline').textContent = headline;
+      document.getElementById('res-message').textContent = message;
+
+      document.getElementById('review-list').innerHTML = userAnswersLog.map((item, idx) => `
+        <div class="review-item ${item.isCorrect ? 'ok' : 'ko'}">
+          <div>
+            <div class="review-q">${idx + 1}. ${escapeHtml(item.question)}</div>
+            <div class="review-ans">
+              Votre réponse : <strong>${escapeHtml(item.chosenText)}</strong>
+              ${!item.isCorrect ? ` • Attendu : <strong style="color:var(--success)">${escapeHtml(item.correctText)}</strong>` : ''}
+            </div>
+          </div>
+          <span class="badge ${item.isCorrect ? 'badge-mixed' : ''}" style="${!item.isCorrect ? 'background:var(--error-bg);color:var(--error);border-color:var(--error-border)' : ''}">
+            ${item.isCorrect ? 'Juste' : 'À revoir'}
+          </span>
+        </div>
+      `).join('');
+
+      showView('view-results');
+    }
+
+    // =========================================================================
+    // 8. STUDIO DYNAMIQUE JSON (AJOUT DE QUIZ À CHAUD)
+    // =========================================================================
+    const SAMPLE_JSON = {
+      id: 'quiz-personnalise-' + Date.now(),
+      title: 'Mon Quiz Personnalisé',
+      category: 'mixed',
+      badgeLabel: 'Mixte • Custom',
+      badgeClass: 'badge-mixed',
+      difficulty: 'Personnalisé',
+      diffColor: '#fbbf24',
+      description: 'Questionnaire ajouté dynamiquement via l’éditeur JSON.',
+      questions: [
+        {
+          type: 'text',
+          mode: 'single',
+          tag: 'Texte • Choix unique',
+          prompt: 'Quelle est la capitale de la France ?',
+          options: ['Lyon', 'Marseille', 'Paris', 'Nantes'],
+          answer: [2],
+          explanation: 'Paris est la capitale de la France.'
+        },
+        {
+          type: 'audio',
+          mode: 'single',
+          tag: 'Audio • Signal',
+          prompt: 'Quel signal sonore célèbre entendez-vous ?',
+          audioPreset: 'morse_sos',
+          audioTitle: 'Signal Morse',
+          audioSub: '740 Hz',
+          options: ['SOS', 'Alarme incendie', 'Sonnerie téléphone'],
+          answer: [0],
+          explanation: 'Il s’agit du signal SOS en code Morse.'
+        }
+      ]
+    };
+
+    function openJsonModal() {
+      document.getElementById('json-error').textContent = '';
+      if (!document.getElementById('json-input').value.trim()) {
+        loadSampleTemplate();
+      }
+      document.getElementById('json-modal').classList.add('open');
+    }
+
+    function closeJsonModal() {
+      document.getElementById('json-modal').classList.remove('open');
+    }
+
+    function loadSampleTemplate() {
+      SAMPLE_JSON.id = 'quiz-personnalise-' + Date.now();
+      document.getElementById('json-input').value = JSON.stringify(SAMPLE_JSON, null, 2);
+      document.getElementById('json-error').textContent = '';
+    }
+
+    function importJsonQuiz() {
+      const raw = document.getElementById('json-input').value;
+      const errEl = document.getElementById('json-error');
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.title || !Array.isArray(parsed.questions) || parsed.questions.length === 0) {
+          throw new Error('Le JSON doit contenir un "title" et un tableau non vide "questions".');
+        }
+        for (const q of parsed.questions) {
+          if (!q.prompt || !Array.isArray(q.options) || q.options.length < 2 || !Array.isArray(q.answer) || q.answer.length === 0) {
+            throw new Error('Chaque question doit avoir "prompt", au moins 2 "options" et un tableau "answer" (index).');
+          }
+        }
+        parsed.id = parsed.id || ('custom-' + Date.now());
+        parsed.category = parsed.category || 'mixed';
+        parsed.badgeLabel = parsed.badgeLabel || 'Quiz Dynamique';
+        parsed.badgeClass = parsed.badgeClass || 'badge-mixed';
+        quizzes.unshift(parsed);
+        closeJsonModal();
+        goHome();
+      } catch (e) {
+        errEl.textContent = 'Erreur JSON : ' + e.message;
+      }
+    }
+
+    // Utilitaires sécurité
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // Initialisation
+    renderCatalog();
+  </script>
 </body>
 </html>
